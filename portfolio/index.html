@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mason Nelson - Computer Systems Engineer</title>
+<meta name="description" content="Portfolio site for Mason Nelson, a Computer Systems Engineering new grad focused on embedded firmware and hardware design. The featured project is a lean-steered powered wheelchair for wheelchair basketball with a real-time Teensy control loop over CAN bus, shown with a control-architecture diagram. Also lists AI, full-stack, and circuit projects, skills, and contact links. Reads like an engineer's personal portfolio or resume landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f14; --bg-soft:#111722; --card:#141c28; --card-hi:#1a2433;
+    --line:#223044; --text:#e7edf4; --muted:#9fb0c3; --faint:#6b7d92;
+    --accent:#4cc2ff; --accent-2:#7af0c0; --warn:#ffcf6b;
+    --radius:16px; --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(1200px 600px at 70% -10%,rgba(76,194,255,.10),transparent 60%),var(--bg);
+    color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,.mono{font-family:'JetBrains Mono',monospace}
+
+  /* NAV */
+  header.nav{position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);
+    background:rgba(11,15,20,.72); border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between; height:60px}
+  .brand{font-weight:800; letter-spacing:.2px}
+  .brand span{color:var(--accent)}
+  .nav nav{display:flex; gap:22px}
+  .nav nav a{color:var(--muted); font-size:14px; font-weight:500}
+  .nav nav a:hover{color:var(--text); text-decoration:none}
+  @media(max-width:640px){.nav nav{display:none}}
+
+  /* HERO */
+  .hero{padding:72px 0 40px}
+  .eyebrow{color:var(--accent-2); font-weight:600; font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px}
+  .hero h1{font-size:clamp(34px,6vw,58px); font-weight:800; line-height:1.05; letter-spacing:-1px}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+  .hero p.lede{color:var(--muted); font-size:clamp(16px,2.2vw,20px); max-width:720px; margin-top:20px}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:12px;
+    font-weight:600; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--text)}
+  .btn:hover{border-color:var(--accent); text-decoration:none; transform:translateY(-1px); transition:.15s}
+  .btn.primary{background:linear-gradient(100deg,var(--accent),#2e9fe0); color:#04121c; border:none}
+  .meta-row{display:flex; flex-wrap:wrap; gap:18px; margin-top:26px; color:var(--faint); font-size:14px}
+  .meta-row span{display:inline-flex; align-items:center; gap:7px}
+
+  /* SECTION */
+  section{padding:46px 0}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:26px}
+  .sec-head h2{font-size:26px; font-weight:700; letter-spacing:-.3px}
+  .sec-head .num{color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:14px}
+  .sec-head .rule{flex:1; height:1px; background:var(--line)}
+
+  /* FEATURED */
+  .feat{background:linear-gradient(180deg,var(--card),var(--bg-soft)); border:1px solid var(--line);
+    border-radius:var(--radius); overflow:hidden}
+  .feat-top{padding:30px 30px 10px}
+  .tag{display:inline-block; font-size:12px; font-weight:600; color:var(--accent-2);
+    background:rgba(122,240,192,.08); border:1px solid rgba(122,240,192,.25); padding:4px 10px; border-radius:999px; margin-bottom:14px}
+  .feat h3{font-size:clamp(22px,3vw,30px); font-weight:800; letter-spacing:-.4px}
+  .feat .sub{color:var(--muted); margin-top:8px; font-size:15px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .chip{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
+    background:var(--card-hi); border:1px solid var(--line); padding:4px 10px; border-radius:8px}
+
+  .diagram{padding:12px 20px 4px}
+  .diagram svg{width:100%; height:auto; display:block}
+  .diagram .cap{text-align:center; color:var(--faint); font-size:12.5px; margin:4px 0 8px}
+
+  .feat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1px; background:var(--line); margin-top:16px}
+  .feat-cell{background:var(--card); padding:22px 24px}
+  .feat-cell h4{font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--accent); margin-bottom:10px; font-weight:600}
+  .feat-cell p{color:var(--muted); font-size:14.5px}
+  .feat-cell p strong{color:var(--text); font-weight:600}
+  .statline{display:flex; flex-wrap:wrap; gap:26px; padding:22px 30px; border-top:1px solid var(--line); background:var(--bg-soft)}
+  .stat .big{font-size:26px; font-weight:800; color:var(--accent-2); font-family:'JetBrains Mono',monospace}
+  .stat .lbl{font-size:12.5px; color:var(--faint)}
+
+  .role-note{padding:20px 30px 30px; color:var(--muted); font-size:14.5px; border-top:1px solid var(--line)}
+  .role-note strong{color:var(--text)}
+
+  /* PROJECT GRID */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px}
+  .pcard{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; transition:.15s}
+  .pcard:hover{border-color:var(--accent); transform:translateY(-2px)}
+  .pcard h3{font-size:17px; font-weight:700; margin-bottom:6px}
+  .pcard .ptech{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent-2); margin-bottom:12px}
+  .pcard p{color:var(--muted); font-size:14px}
+
+  /* SKILLS */
+  .skills{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
+  .skgroup{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px}
+  .skgroup h4{font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--accent); margin-bottom:12px}
+  .skgroup .items{display:flex; flex-wrap:wrap; gap:7px}
+  .skgroup .items span{font-size:13px; color:var(--muted); background:var(--card-hi); border:1px solid var(--line); padding:4px 10px; border-radius:7px}
+
+  /* CONTACT */
+  .contact{text-align:center; background:linear-gradient(180deg,var(--bg-soft),var(--bg)); border:1px solid var(--line); border-radius:var(--radius); padding:48px 24px}
+  .contact h2{font-size:28px; font-weight:800; margin-bottom:10px}
+  .contact p{color:var(--muted); max-width:520px; margin:0 auto 24px}
+
+  footer{text-align:center; color:var(--faint); font-size:13px; padding:40px 0 30px}
+
+  .two-col{display:grid; grid-template-columns:1.3fr 1fr; gap:16px}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+
+  a:focus-visible{outline:3px solid var(--accent-2);outline-offset:4px}
+  @media(max-width:600px){.nav .wrap{flex-wrap:wrap;gap:12px}.nav nav{flex-wrap:wrap;gap:16px}.grid{grid-template-columns:1fr}.feat-top,.role-note{padding:22px}.sec-head{flex-wrap:wrap}.sec-head h2{font-size:22px}.diagram{overflow-x:auto}.diagram svg{min-width:740px}.hero{padding-top:42px}.meta-row{gap:12px} .contact .btn{overflow-wrap:anywhere;max-width:100%}}
+
+:root{--maxw:1240px;--accent:#9fe866;--accent-2:#9fe866;--faint:#9aabba;--line:#2c353d;--card:#141b21;--card-hi:#1b242b}
+body{background:radial-gradient(ellipse at 95% 0,rgba(159,232,102,.07),transparent 40%),#0b1014}
+a{color:var(--accent)}section{scroll-margin-top:90px;padding:60px 0}.nav .wrap{height:auto;min-height:72px}.brand{letter-spacing:-.5px}.brand span{color:var(--text)}
+.hero{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center;padding:80px 0 70px}.hero h1{font-size:clamp(45px,5.4vw,76px);line-height:1.06;letter-spacing:-3px;margin:22px 0}.grad{background:none;color:var(--accent);-webkit-text-fill-color:var(--accent)}.eyebrow{font-size:11px;letter-spacing:1.5px}.lede{font-size:16px;line-height:1.8}.hero-photo{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.hero-photo img{width:100%;height:490px;object-fit:cover;border-radius:4px;object-position:50% 50%}.hero-photo figcaption{display:flex;flex-direction:column;gap:4px;padding:16px 0;color:var(--muted);font-size:11px}.hero-photo figcaption span:first-child{color:var(--accent);text-transform:uppercase;letter-spacing:1.5px}.meta-row{font-size:12px;gap:10px}.meta-row span{max-width:100%;overflow-wrap:anywhere}.btn{border-radius:4px;padding:12px 16px;font-size:12px}.btn.primary{background:var(--accent);color:#14200b}.cta{gap:10px}.sec-head h2{font-size:22px}.feat{border-radius:6px}.feat-top{padding:36px}.feat h3{font-size:32px}.tag{border-radius:3px;color:var(--accent);background:rgba(159,232,102,.07);border-color:#415534}.chip{border-radius:3px}.case-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:48px 36px;border-top:1px solid var(--line)}.case-intro h3{font-size:37px;line-height:1.2;margin-top:12px}.case-intro p{color:var(--muted);align-self:center}.role-banner{margin:0 36px 32px;padding:22px 24px;border-left:3px solid var(--accent);background:#1a2428;display:grid;grid-template-columns:150px 1fr;gap:20px;font-size:14px}.role-banner strong{color:var(--accent)}.role-banner p{color:var(--muted)}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 36px}.gallery-item{min-width:0;background:#10161b;border:1px solid var(--line);border-radius:4px;overflow:hidden}.gallery-item img{width:100%;height:310px;object-fit:contain;display:block;background:#1c2228}.gallery-item.tall{grid-row:span 2}.gallery-item.tall img{height:650px;object-fit:cover}.gallery-item.wide img{height:180px;padding:15px}.gallery-item figcaption{padding:20px}.gallery-item h4{font-size:16px;margin-bottom:5px}.gallery-item p{font-size:13px;color:var(--muted)}.gallery-item small{font-size:10px;display:block;margin-top:12px;color:var(--faint);overflow-wrap:anywhere}.image-note{padding:22px 36px;color:var(--faint);font-size:12px}.diagram{border-top:1px solid var(--line);margin-top:15px;padding-top:30px}.feat-grid{grid-template-columns:repeat(2,1fr)}.feat-cell:last-child{grid-column:1/-1}.pcard,.skgroup{border-radius:5px}.contact{border-radius:5px}.skip{position:absolute;top:-80px;left:16px;z-index:50;background:#fff;color:#000;padding:12px}.skip:focus{top:12px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.btn:hover{transform:none}.gallery-item a:hover img{filter:brightness(1.08)}
+@media(max-width:900px){.hero{gap:26px}.hero-photo img{height:440px}.hero h1{font-size:50px}.gallery-item.tall img{height:610px}.case-intro{gap:24px}}
+@media(max-width:650px){.wrap{padding:0 22px}.hero{grid-template-columns:1fr;padding-top:42px;gap:30px}.hero h1{font-size:54px;letter-spacing:-2px}.hero-photo img{height:auto;aspect-ratio:4/3}.nav .wrap{padding-top:14px;padding-bottom:14px;gap:12px}.nav nav{gap:17px}.nav nav a{font-size:12px}.feat-top{padding:24px}.feat h3{font-size:26px}.case-intro{grid-template-columns:1fr;padding:30px 24px;gap:18px}.case-intro h3{font-size:31px}.role-banner{margin:0 24px 24px;grid-template-columns:1fr;gap:8px;padding:18px}.gallery{grid-template-columns:1fr;padding:0 24px;gap:20px}.gallery-item.tall{grid-row:auto}.gallery-item.tall img{height:390px;object-fit:contain}.gallery-item img{height:265px}.gallery-item.wide img{height:110px}.image-note{padding:22px 24px}.feat-grid{grid-template-columns:1fr}.feat-cell:last-child{grid-column:auto}.statline{padding:24px;gap:22px}.diagram{padding:24px 8px 0}.diagram svg{min-width:0}.diagram .cap{padding:8px 16px}.meta-row{display:none}.sec-head{gap:10px}.sec-head h2{font-size:20px}section{padding:40px 0}.contact h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(min-width:651px){.gallery-item:last-child{grid-column:1/-1}.gallery-item:last-child img{height:320px}}
+@media(max-width:650px){.nav nav{display:flex}.diagram{overflow-x:auto}.diagram svg{min-width:740px}.diagram .cap{min-width:740px}.nav .wrap{align-items:flex-start}.nav nav{width:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">Mason <span>Nelson</span></div>
+    <nav>
+      <a href="#featured">Capstone</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- HERO -->
+  <section class="hero"><div class="hero-copy">
+    <div class="eyebrow">Computer Systems Engineer · Embedded &amp; AI</div>
+    <h1>Firmware.<br>Hardware.<br><span class="grad">AI systems.</span></h1>
+    <p class="lede">All degree requirements completed in Computer Systems Engineering at Boise State University; graduation December 19, 2026. I work close to the hardware - real-time control loops, analog signal conditioning, CAN networks, and PCBs through fabrication - with a QA/test-automation internship that keeps reliability front of mind.</p>
+    <div class="cta">
+      <a class="btn primary" href="#featured">See the capstone →</a>
+      <a class="btn" href="https://github.com/MasonNelson1" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="Mason-Nelson-Embedded-Resume.pdf" download>Download resume</a>
+      <a class="btn" href="mailto:masonnelson726@gmail.com">Email</a>
+    </div>
+    <div class="meta-row">
+      <span>📍 Boise, ID</span>
+      <span>✉️ masonnelson726@gmail.com</span>
+      <span>📞 (208) 614-9040</span>
+      <span>🔗 github.com/MasonNelson1</span>
+    </div>
+</div><figure class="hero-photo"><img src="assets/chair.webp" width="1400" height="1050" alt="Assembled LEAN wheelchair with green frame, rider control panel, and wheel drive hardware"><figcaption><span>LEAN / Senior capstone</span><span>Physical build · User &amp; Maintenance Guide, p. 1</span></figcaption></figure>
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured">
+    <div class="sec-head"><span class="num">01</span><h2>Featured - LEAN Powered Wheelchair</h2><div class="rule"></div></div>
+    <div class="feat">
+      <div class="feat-top">
+        <span class="tag">Senior Capstone · Control System Engineer</span>
+        <h3>A lean-steered powered wheelchair for wheelchair basketball</h3>
+        <p class="sub">The rider steers by shifting their weight. A real-time control loop reads their center of pressure from four force sensors and translates lean into independent torque for each wheel - with rider-set speed and acceleration limits.</p>
+        <div class="chips">
+          <span class="chip">Teensy 4.1</span><span class="chip">C / C++</span><span class="chip">PlatformIO</span>
+          <span class="chip">CAN bus</span><span class="chip">VESC ×2</span><span class="chip">MCP2562</span>
+          <span class="chip">MCP6004</span><span class="chip">KiCad</span><span class="chip">Force sensors</span>
+        </div>
+      </div>
+
+<div class="case-intro"><div><span class="eyebrow">Engineering case study</span><h3>From rider input<br>to wheel commands.</h3></div><p>My part of a multidisciplinary build: the firmware, sensing electronics, CAN interface, and custom boards that connect a rider’s lean to the motor controllers.</p></div>
+<div class="role-banner"><strong>My contribution</strong><p>Control system engineer, one of two computer engineers on a seven-person team. Mechanical structure and the complete chair are team work; my focus is the embedded control system.</p></div>
+<div class="gallery">
+<figure class="gallery-item tall"><a href="assets/sensing.webp" target="_blank" rel="noopener" aria-label="View full image: Sensor platform"><img src="assets/sensing.webp" loading="lazy" alt="Exposed seat platform and sensing hardware."></a><figcaption><h4>Sensor platform</h4><p>Exposed seat platform and sensing hardware.</p><small>Final Design Report · embedded image109</small></figcaption></figure><figure class="gallery-item "><a href="assets/main-pcb.webp" target="_blank" rel="noopener" aria-label="View full image: Main controller PCB"><img src="assets/main-pcb.webp" loading="lazy" alt="KiCad routing preview of the main controller board."></a><figcaption><h4>Main controller PCB</h4><p>KiCad routing preview of the main controller board.</p><small>Archive PCB design · board-preview.png</small></figcaption></figure><figure class="gallery-item wide"><a href="assets/panel-pcb.webp" target="_blank" rel="noopener" aria-label="View full image: Rider-control PCB"><img src="assets/panel-pcb.webp" loading="lazy" alt="KiCad routing preview for the controls and tuning interface."></a><figcaption><h4>Rider-control PCB</h4><p>KiCad routing preview for the controls and tuning interface.</p><small>Archive PCB design · panel-preview.png</small></figcaption></figure><figure class="gallery-item "><a href="assets/chair-detail.webp" target="_blank" rel="noopener" aria-label="View full image: Integrated physical build"><img src="assets/chair-detail.webp" loading="lazy" alt="Chair frame, wheel, wiring, and mounted hardware."></a><figcaption><h4>Integrated physical build</h4><p>Chair frame, wheel, wiring, and mounted hardware.</p><small>Final Design Report · embedded image25</small></figcaption></figure><figure class="gallery-item "><a href="assets/cad.webp" target="_blank" rel="noopener" aria-label="View full image: Design context"><img src="assets/cad.webp" loading="lazy" alt="Earlier CAD concept of the chair and drive assembly."></a><figcaption><h4>Design context</h4><p>Earlier CAD concept of the chair and drive assembly.</p><small>Critical Design Review · p. 123 · CAD render</small></figcaption></figure><figure class="gallery-item "><a href="assets/handheld.webp" target="_blank" rel="noopener" aria-label="View full image: Test controller prototype"><img src="assets/handheld.webp" loading="lazy" alt="Inside the separate handheld test-controller enclosure."></a><figcaption><h4>Test controller prototype</h4><p>Inside the separate handheld test-controller enclosure.</p><small>Original showcase photograph · PXL_20261210_190923387</small></figcaption></figure></div><p class="image-note">Project archive photographs and design exports. CAD and PCB previews are labeled separately from the physical build. Select an image for the full view.</p>
+      <!-- ARCHITECTURE DIAGRAM -->
+      <div class="diagram" tabindex="0" role="region" aria-label="Control architecture diagram; scroll horizontally on a narrow screen">
+        <svg viewBox="0 0 980 300" role="img" aria-label="Control architecture: four force sensors feed op-amp conditioning into a Teensy 4.1 running a real-time loop, which drives two VESC motor controllers over CAN bus and reads telemetry back.">
+          <defs>
+            <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="#4cc2ff"/>
+            </marker>
+            <marker id="arrG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="#7af0c0"/>
+            </marker>
+            <style>
+              .bx{fill:#141c28;stroke:#2b3c52;stroke-width:1.5;rx:10}
+              .t{fill:#e7edf4;font:600 13px Inter,sans-serif}
+              .s{fill:#9fb0c3;font:11px 'JetBrains Mono',monospace}
+              .flow{stroke:#4cc2ff;stroke-width:2;fill:none}
+              .fb{stroke:#7af0c0;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+              .core{fill:#15283a;stroke:#4cc2ff;stroke-width:2}
+            
+:root{--maxw:1240px;--accent:#9fe866;--accent-2:#9fe866;--faint:#9aabba;--line:#2c353d;--card:#141b21;--card-hi:#1b242b}
+body{background:radial-gradient(ellipse at 95% 0,rgba(159,232,102,.07),transparent 40%),#0b1014}
+a{color:var(--accent)}section{scroll-margin-top:90px;padding:60px 0}.nav .wrap{height:auto;min-height:72px}.brand{letter-spacing:-.5px}.brand span{color:var(--text)}
+.hero{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center;padding:80px 0 70px}.hero h1{font-size:clamp(45px,5.4vw,76px);line-height:1.06;letter-spacing:-3px;margin:22px 0}.grad{background:none;color:var(--accent);-webkit-text-fill-color:var(--accent)}.eyebrow{font-size:11px;letter-spacing:1.5px}.lede{font-size:16px;line-height:1.8}.hero-photo{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.hero-photo img{width:100%;height:490px;object-fit:cover;border-radius:4px;object-position:50% 50%}.hero-photo figcaption{display:flex;flex-direction:column;gap:4px;padding:16px 0;color:var(--muted);font-size:11px}.hero-photo figcaption span:first-child{color:var(--accent);text-transform:uppercase;letter-spacing:1.5px}.meta-row{font-size:12px;gap:10px}.meta-row span{max-width:100%;overflow-wrap:anywhere}.btn{border-radius:4px;padding:12px 16px;font-size:12px}.btn.primary{background:var(--accent);color:#14200b}.cta{gap:10px}.sec-head h2{font-size:22px}.feat{border-radius:6px}.feat-top{padding:36px}.feat h3{font-size:32px}.tag{border-radius:3px;color:var(--accent);background:rgba(159,232,102,.07);border-color:#415534}.chip{border-radius:3px}.case-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:48px 36px;border-top:1px solid var(--line)}.case-intro h3{font-size:37px;line-height:1.2;margin-top:12px}.case-intro p{color:var(--muted);align-self:center}.role-banner{margin:0 36px 32px;padding:22px 24px;border-left:3px solid var(--accent);background:#1a2428;display:grid;grid-template-columns:150px 1fr;gap:20px;font-size:14px}.role-banner strong{color:var(--accent)}.role-banner p{color:var(--muted)}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 36px}.gallery-item{min-width:0;background:#10161b;border:1px solid var(--line);border-radius:4px;overflow:hidden}.gallery-item img{width:100%;height:310px;object-fit:contain;display:block;background:#1c2228}.gallery-item.tall{grid-row:span 2}.gallery-item.tall img{height:650px;object-fit:cover}.gallery-item.wide img{height:180px;padding:15px}.gallery-item figcaption{padding:20px}.gallery-item h4{font-size:16px;margin-bottom:5px}.gallery-item p{font-size:13px;color:var(--muted)}.gallery-item small{font-size:10px;display:block;margin-top:12px;color:var(--faint);overflow-wrap:anywhere}.image-note{padding:22px 36px;color:var(--faint);font-size:12px}.diagram{border-top:1px solid var(--line);margin-top:15px;padding-top:30px}.feat-grid{grid-template-columns:repeat(2,1fr)}.feat-cell:last-child{grid-column:1/-1}.pcard,.skgroup{border-radius:5px}.contact{border-radius:5px}.skip{position:absolute;top:-80px;left:16px;z-index:50;background:#fff;color:#000;padding:12px}.skip:focus{top:12px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.btn:hover{transform:none}.gallery-item a:hover img{filter:brightness(1.08)}
+@media(max-width:900px){.hero{gap:26px}.hero-photo img{height:440px}.hero h1{font-size:50px}.gallery-item.tall img{height:610px}.case-intro{gap:24px}}
+@media(max-width:650px){.wrap{padding:0 22px}.hero{grid-template-columns:1fr;padding-top:42px;gap:30px}.hero h1{font-size:54px;letter-spacing:-2px}.hero-photo img{height:auto;aspect-ratio:4/3}.nav .wrap{padding-top:14px;padding-bottom:14px;gap:12px}.nav nav{gap:17px}.nav nav a{font-size:12px}.feat-top{padding:24px}.feat h3{font-size:26px}.case-intro{grid-template-columns:1fr;padding:30px 24px;gap:18px}.case-intro h3{font-size:31px}.role-banner{margin:0 24px 24px;grid-template-columns:1fr;gap:8px;padding:18px}.gallery{grid-template-columns:1fr;padding:0 24px;gap:20px}.gallery-item.tall{grid-row:auto}.gallery-item.tall img{height:390px;object-fit:contain}.gallery-item img{height:265px}.gallery-item.wide img{height:110px}.image-note{padding:22px 24px}.feat-grid{grid-template-columns:1fr}.feat-cell:last-child{grid-column:auto}.statline{padding:24px;gap:22px}.diagram{padding:24px 8px 0}.diagram svg{min-width:0}.diagram .cap{padding:8px 16px}.meta-row{display:none}.sec-head{gap:10px}.sec-head h2{font-size:20px}section{padding:40px 0}.contact h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(min-width:651px){.gallery-item:last-child{grid-column:1/-1}.gallery-item:last-child img{height:320px}}
+@media(max-width:650px){.nav nav{display:flex}.diagram{overflow-x:auto}.diagram svg{min-width:740px}.diagram .cap{min-width:740px}.nav .wrap{align-items:flex-start}.nav nav{width:100%}}
+</style>
+          </defs>
+
+          <!-- Sensors -->
+          <rect class="bx" x="12" y="96" width="150" height="70" rx="10"/>
+          <text class="t" x="28" y="125">4× Force sensors</text>
+          <text class="s" x="28" y="145">plus layout · CoP</text>
+
+          <!-- Op-amp -->
+          <rect class="bx" x="206" y="96" width="150" height="70" rx="10"/>
+          <text class="t" x="222" y="125">MCP6004 op-amp</text>
+          <text class="s" x="222" y="145">conditioning 0.3–3.3V</text>
+
+          <!-- Teensy core -->
+          <rect class="core" x="400" y="72" width="190" height="120" rx="12"/>
+          <text class="t" x="420" y="100" style="font-size:15px">Teensy 4.1</text>
+          <text class="s" x="420" y="122">real-time control loop</text>
+          <text class="s" x="420" y="140">deadzone · lean mix</text>
+          <text class="s" x="420" y="158">speed/accel limits</text>
+          <text class="s" x="420" y="176">zero-calibration</text>
+
+          <!-- CAN transceiver -->
+          <rect class="bx" x="634" y="96" width="150" height="70" rx="10"/>
+          <text class="t" x="650" y="125">MCP2562</text>
+          <text class="s" x="650" y="145">CAN transceiver</text>
+
+          <!-- VESCs -->
+          <rect class="bx" x="828" y="52" width="140" height="58" rx="10"/>
+          <text class="t" x="844" y="78">VESC → L motor</text>
+          <text class="s" x="844" y="96">36V</text>
+          <rect class="bx" x="828" y="152" width="140" height="58" rx="10"/>
+          <text class="t" x="844" y="178">VESC → R motor</text>
+          <text class="s" x="844" y="196">36V</text>
+
+          <!-- flows -->
+          <path class="flow" d="M162,131 L204,131" marker-end="url(#arr)"/>
+          <path class="flow" d="M356,131 L398,131" marker-end="url(#arr)"/>
+          <path class="flow" d="M590,131 L632,131" marker-end="url(#arr)"/>
+          <path class="flow" d="M784,124 L826,92" marker-end="url(#arr)"/>
+          <path class="flow" d="M784,138 L826,178" marker-end="url(#arr)"/>
+          <text class="s" x="708" y="80" text-anchor="middle" fill="#4cc2ff">CAN bus</text>
+
+          <!-- feedback -->
+          <path class="fb" d="M898,210 L898,242 L495,242 L495,195" marker-end="url(#arrG)"/>
+          <text class="s" x="565" y="264" fill="#7af0c0">telemetry: speed · temp · voltage</text>
+        </svg>
+        <div class="cap">Control architecture - sensing → conditioning → real-time loop → CAN → dual motor drive, with telemetry read back.</div>
+      </div>
+
+      <!-- DETAIL CELLS -->
+      <div class="feat-grid">
+        <div class="feat-cell">
+          <h4>The control loop</h4>
+          <p>A <strong>real-time loop on a Teensy 4.1</strong> computes the rider's center of pressure from four force sensors, applies a deadzone, and mixes forward/back and left/right lean into <strong>independent left and right wheel commands</strong> - then caps and smooths them against rider-set speed and acceleration limits.</p>
+        </div>
+        <div class="feat-cell">
+          <h4>Sensing &amp; calibration</h4>
+          <p>Four force sensors in a plus layout feed <strong>MCP6004 op-amp signal conditioning</strong> (0.3–3.3 V) into the Teensy's analog inputs. A <strong>zero button</strong> calibrates to each rider's neutral seated posture before driving.</p>
+        </div>
+        <div class="feat-cell">
+          <h4>Motor drive over CAN</h4>
+          <p>Two <strong>VESC controllers</strong> (one per 36 V wheel motor) run off a single CAN bus through an <strong>MCP2562 transceiver</strong>, with speed, temperature, and voltage telemetry read back into the loop.</p>
+        </div>
+        
+        <div class="feat-cell">
+          <h4>Custom PCBs</h4>
+          <p>Designed <strong>two KiCad boards</strong> that replaced the breadboard prototype and are now soldered, mounted, and working: a main board (Teensy, sensor filtering, CAN transceiver, rider-control wiring) and a control-panel board for user controls and tuning knobs.</p>
+        </div>
+        <div class="feat-cell">
+          <h4>From bench to chair</h4>
+          <p>The chair <strong>drives today</strong> from lean input and a test-only wireless controller. The capstone work includes tuning the response for the rider.</p>
+        </div>
+      </div>
+
+      <div class="statline">
+        <div class="stat"><div class="big">Real-time</div><div class="lbl">real-time motor commands</div></div>
+        <div class="stat"><div class="big">4</div><div class="lbl">force sensors → center of pressure</div></div>
+        <div class="stat"><div class="big">2</div><div class="lbl">custom KiCad PCBs, mounted</div></div>
+        <div class="stat"><div class="big">7</div><div class="lbl">person multidisciplinary team</div></div>
+      </div>
+
+      <div class="role-note">
+        <strong>My role:</strong> Control system engineer - one of two computer engineers on a 7-person team (3 mechanical, 2 electrical, 2 computer). My work covered the control firmware, sensor signal conditioning, CAN motor interface, and two custom PCBs.
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head"><span class="num">02</span><h2>Other projects</h2><div class="rule"></div></div>
+    <div class="grid">
+
+      <div class="pcard">
+        <h3>Jarvis - Voice-Driven AI Agent System</h3>
+        <div class="ptech">Python · whisper.cpp (Vulkan) · llama.cpp · sherpa-onnx</div>
+        <p>I architected a local-first voice assistant and directed AI coding agents to implement the Python system. It turns spoken commands into actions. On-device GPU speech-to-text (~3% word-error on domain jargon) feeds a local-LLM router that classifies each utterance and dispatches to AI coding agents. Privacy and safety are hard constraints: audio never leaves the machine, and hardware actions require typed confirmation.</p>
+      </div>
+
+      <div class="pcard">
+        <h3>LEAN Hub - Team Project-Management App</h3>
+        <div class="ptech">React/Vite · Supabase · Vercel · Playwright · Flutter (iOS)</div>
+        <p>I directed Claude Code to implement a project-management hub so the 7-person capstone team could coordinate across three disciplines - custom Gantt timeline, authentication, and an admin panel, with end-to-end tests in Playwright and a companion Flutter iOS app in progress.</p>
+      </div>
+
+      <div class="pcard">
+        <h3>DevTrack - Full-Stack Issue Tracker</h3>
+        <div class="ptech">Node/Express · SQLite · Docker · AWS EC2 · Nginx</div>
+        <p>A full-stack issue tracker deployed on EC2 behind Nginx in Docker, with end-to-end tests in Playwright (CS 408).</p>
+      </div>
+
+      <div class="pcard">
+        <h3>LM386 Audio Amplifier</h3>
+        <div class="ptech">LTSpice · KiCAD · Eagle</div>
+        <p>Designed and simulated a single-supply LM386 amplifier, then designed and laid out a PCB with filtering and gain control.</p>
+      </div>
+
+      <div class="pcard">
+        <h3>Pong on a 7-Segment Display</h3>
+        <div class="ptech">C · ARM Assembly · STM32CubeIDE · STM32F4</div>
+        <p>A real-time Pong game on 7-segment displays with timing, control logic, and display multiplexing on an ARM Cortex-M4.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head"><span class="num">03</span><h2>Skills</h2><div class="rule"></div></div>
+    <div class="skills">
+      <div class="skgroup"><h4>Embedded &amp; Microcontrollers</h4><div class="items">
+        <span>Embedded C</span><span>STM32 (Cortex-M4/M33)</span><span>Teensy 4.1</span><span>Arduino</span><span>Raspberry Pi</span><span>Sensor integration</span>
+      </div></div>
+      <div class="skgroup"><h4>Hardware &amp; Design</h4><div class="items">
+        <span>CAN bus</span><span>KiCAD</span><span>Eagle</span><span>LTSpice</span><span>PCB fabrication</span><span>Soldering</span><span>Circuit prototyping</span><span>Signal analysis</span>
+      </div></div>
+      <div class="skgroup"><h4>Programming</h4><div class="items">
+        <span>C</span><span>Python</span><span>JavaScript/TypeScript</span><span>SQL</span><span>Java (basic)</span>
+      </div></div>
+      <div class="skgroup"><h4>AI &amp; Agents</h4><div class="items">
+        <span>LLM agents &amp; orchestration</span><span>Prompt engineering</span><span>Local LLM deployment</span><span>Speech-to-text (Whisper)</span><span>Classifier evaluation</span><span>AI safety &amp; privacy</span>
+      </div></div>
+      <div class="skgroup"><h4>Testing &amp; QA</h4><div class="items">
+        <span>Playwright</span><span>Appium</span><span>WebdriverIO</span><span>Mocha</span><span>API test automation</span><span>Jira</span>
+      </div></div>
+      <div class="skgroup"><h4>Tools</h4><div class="items">
+        <span>STM32CubeIDE</span><span>PlatformIO</span><span>SolidWorks</span><span>AutoCAD</span><span>SQL Server</span><span>Git</span>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact">
+      <h2>Let's build something</h2>
+      <p>I'm looking for full-time roles in embedded systems, firmware, hardware, AI engineering, agent automation, or AI testing and evaluation. The fastest way to reach me is email.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn primary" href="mailto:masonnelson726@gmail.com">masonnelson726@gmail.com</a>
+        <a class="btn" href="https://github.com/MasonNelson1" target="_blank" rel="noopener">github.com/MasonNelson1 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Mason Nelson · Computer Systems Engineer · Boise, ID
+  </footer>
+
+</main>
+</body>
+</html>
