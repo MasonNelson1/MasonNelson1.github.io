@@ -61,7 +61,7 @@
   .gallery figure img{aspect-ratio:4/3;object-fit:cover}
   .gallery figure.contain img{object-fit:contain;padding:8px}
   .gallery figure.full{grid-column:1/-1}
-  .gallery figure.full img{aspect-ratio:auto}
+  .gallery figure.full img{aspect-ratio:auto;max-height:640px;object-fit:cover}
   .source-note{font-size:.88rem;color:var(--muted);margin-top:22px}
 
   .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:14px}
@@ -119,11 +119,11 @@
   <div class="page">
     <div class="kicker">Senior capstone · 2026 · control system engineer</div>
     <h2>Lean-steered powered wheelchair</h2>
-    <p style="margin-top:12px">A powered chair for wheelchair basketball. The rider steers by shifting their weight: lean forward or back to drive, to one side to turn. I was one of two computer engineers on a seven-person team (3 mechanical, 2 electrical, 2 computer). The frame and the finished chair are team work. My part was the embedded control system: the firmware, the sensor electronics, the CAN link to the motor controllers, and two PCBs.</p>
+    <p style="margin-top:12px">A powered chair for wheelchair basketball. The rider steers by shifting their weight: lean forward or back to drive, to one side to turn. I was one of two computer engineers on a seven-person team (3 mechanical, 2 electrical, 2 computer). The frame and the finished chair are team work. My part was the embedded control system: the firmware, the sensor electronics, the CAN link to the motor controllers, and two PCBs. We tuned it and showed it at the December 2026 design showcase, then handed it off to our project sponsor.</p>
 
     <figure class="hero-fig">
       <img src="assets/chair.webp" width="1400" height="1050" alt="The finished wheelchair on a gym floor: green frame, large sport wheels, control panel on the right armrest.">
-      <figcaption>The chair. It drives from lean input and from a test-only wireless controller.</figcaption>
+      <figcaption>The finished chair. It drives from lean input and from a test-only wireless controller.</figcaption>
     </figure>
 
     <h3>Signal path</h3>
@@ -148,9 +148,13 @@
 
   <div class="wide">
     <div class="gallery">
+      <figure class="full">
+        <img src="assets/chair-rear.webp" width="1600" height="1200" loading="lazy" alt="Rear view of the chair showing both drive motors mounted under the seat and the yellow electronics enclosure.">
+        <figcaption>From behind: both drive motors and the electronics enclosure.</figcaption>
+      </figure>
       <figure>
-        <img src="assets/seat-sensors.webp" width="1400" height="1344" loading="lazy" alt="Seat plate with the cushion removed, with yellow crosshairs marking the force-sensor positions and a red mushroom stop button at the front corner.">
-        <figcaption>Seat plate with the cushion off. The yellow crosshairs mark the plus-layout sensor positions; the red stop button sits at the front corner.</figcaption>
+        <img src="assets/seat-sensors.webp" width="1400" height="1344" loading="lazy" alt="Seat plate with the cushion removed, with yellow crosshairs marking the force-sensor positions and the red e-stop button at the front corner.">
+        <figcaption>Seat plate with the cushion off. The yellow crosshairs mark the plus-layout sensor positions; the red e-stop is at the front corner.</figcaption>
       </figure>
       <figure>
         <img src="assets/electronics.webp" width="1400" height="1307" loading="lazy" alt="Yellow 3D-printed enclosure behind the seat, holding the green main board and wiring harnesses.">
@@ -161,20 +165,12 @@
         <figcaption>Main board layout in KiCad (render, not a photo).</figcaption>
       </figure>
       <figure>
-        <img src="assets/chair-rear.webp" width="1600" height="1200" loading="lazy" alt="Rear view of the chair showing both drive motors mounted under the seat and the yellow electronics enclosure.">
-        <figcaption>From behind: both drive motors and the electronics enclosure.</figcaption>
+        <img src="assets/handheld.webp" width="1400" height="1054" loading="lazy" alt="Open 3D-printed handheld enclosure with a microcontroller board and a joystick module inside.">
+        <figcaption>Inside the test-only wireless controller.</figcaption>
       </figure>
       <figure class="full contain">
         <img src="assets/panel-pcb.webp" width="1600" height="403" loading="lazy" alt="KiCad layout of the long, narrow control-panel board with mounting holes for knobs and buttons.">
         <figcaption>Control-panel board layout in KiCad (render): user controls, tuning knobs, and buttons.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/handheld.webp" width="1400" height="1054" loading="lazy" alt="Open 3D-printed handheld enclosure with a microcontroller board and a joystick module inside.">
-        <figcaption>Inside the test-only wireless controller.</figcaption>
-      </figure>
-      <figure class="contain">
-        <img src="assets/mixing-notes.webp" width="1200" height="1542" loading="lazy" alt="Handwritten notebook page working out left and right wheel power from lean direction, with test cases and a sketch of power versus angle.">
-        <figcaption>Handwritten notes working out how joystick or lean direction maps to left and right wheel power.</figcaption>
       </figure>
     </div>
   </div>
@@ -194,8 +190,8 @@
       <li>Set up an Appium, WebdriverIO, and Mocha test environment for the company's Android loan servicing app, and got around emulator network problems by moving the tests to a physical device.</li>
       <li>Used Jira and SQL Server Management Studio daily while protecting customer loan data and PII.</li>
     </ul>
-    <div class="job-head" style="margin-top:22px"><b>VEX Robotics · Caldwell High School</b><span>2019 – present</span></div>
-    <p style="margin-top:6px">Idaho State and Skills Champion (2019–2020) as a competitor. I come back every year to help run Caldwell's tournament and mentor current teams.</p>
+    <div class="job-head" style="margin-top:22px"><b>VEX Robotics · Caldwell High School</b><span>2019 – 2022</span></div>
+    <p style="margin-top:6px">Competed on the Caldwell High School team; Idaho State and Skills Champion (2019–2020).</p>
   </div>
 </section>
 
@@ -207,12 +203,12 @@
     <div class="project">
       <div>
         <h3>Pneumatic Halloween animatronic</h3>
-        <div class="tech">Arduino Nano · MOSFET · 12 V solenoid valve · buck converter · protoboard</div>
+        <div class="tech">Arduino Nano · ultrasonic sensor · MOSFET · 12 V solenoid valve · buck converter · KiCad</div>
       </div>
-      <p>A working pneumatic prop. I hand-wired it on a protoboard with an Arduino Nano as the only controller. A MOSFET switches the 12 V solenoid valve, and a buck converter steps 12 V down to 5 V for the Nano. I used Claude to help debug it.</p>
+      <p>A working pneumatic prop that an ultrasonic sensor triggers. I drew the schematic in KiCad and hand-wired it on a protoboard with an Arduino Nano as the only controller. A MOSFET switches the 12 V solenoid valve, and a buck converter steps 12 V down to 5 V for the Nano. I used Claude to help debug it.</p>
       <figure>
         <img src="assets/animatronic-schematic.webp" width="1400" height="871" loading="lazy" alt="KiCad schematic: Arduino Nano, FQP30N06L MOSFET with a 10k gate resistor driving the pneumatic valve, an ultrasonic sensor, and a 12 V to 5 V converter.">
-        <figcaption>Wiring schematic in KiCad.</figcaption>
+        <figcaption>My wiring schematic in KiCad.</figcaption>
       </figure>
     </div>
 
@@ -238,9 +234,9 @@
     <div class="project">
       <div>
         <h3>Jarvis, a local voice assistant</h3>
-        <div class="tech">Python · whisper.cpp (Vulkan) · llama.cpp · sherpa-onnx</div>
+        <div class="tech">Python · whisper.cpp · Cohere Transcribe 2 · llama.cpp · sherpa-onnx</div>
       </div>
-      <p>A voice assistant I use every day for coursework and projects. It turns spoken commands into tasks for AI coding agents. Speech-to-text runs on my own GPU (about 3% word error on technical vocabulary), and a local language model sorts each sentence into a command, an idea, or something to ignore. Raw audio never leaves the machine, only my voice can give commands, and anything that touches hardware or firmware needs a typed confirmation. I designed the architecture and the safety rules; AI coding agents wrote the roughly 28 Python modules under my direction.</p>
+      <p>A voice assistant I use every day for coursework and projects. It turns spoken commands into tasks for AI coding agents. Speech-to-text runs on my own GPU, with Whisper by default (about 3% word error on technical vocabulary) and Cohere Transcribe 2 as a faster option, and a local language model sorts each sentence into a command, an idea, or something to ignore. Raw audio never leaves the machine, only my voice can give commands, and anything that touches hardware or firmware needs a typed confirmation. I designed the architecture and the safety rules; AI coding agents wrote the roughly 28 Python modules under my direction.</p>
       <figure>
         <img src="assets/jarvis-dashboard.webp" width="1280" height="376" loading="lazy" alt="Dark dashboard showing project cards and a banner asking for a typed confirmation before a firmware flash.">
         <figcaption>The dashboard, shown with sample tasks. The banner is the typed-confirmation gate for a firmware flash.</figcaption>
